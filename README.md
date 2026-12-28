@@ -9,8 +9,9 @@ it ships as a single self-contained `dist/index.html`.
   (or the [latest release](https://github.com/sakuniijiii-byte/Mousy/releases/latest)) — one
   self-contained file, no install, works offline. Open it in any modern browser.
 - **Play online:** the repo ships a GitHub Pages workflow. Turn Pages on once
-  (Settings → Pages → Build and deployment → Source: **GitHub Actions**); from then on every
-  push to `main` publishes the build to <https://sakuniijiii-byte.github.io/Mousy/>.
+  (Settings → Pages → Build and deployment → Source: **GitHub Actions**), then run
+  **Actions → Publish game to GitHub Pages → Run workflow** once — after that every push to
+  `main` publishes the build to <https://sakuniijiii-byte.github.io/Mousy/>.
 
 ## The story, in four connected chapters
 
