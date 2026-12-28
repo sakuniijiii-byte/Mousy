@@ -3,6 +3,16 @@
 A mouse, a cheese wheel, and one whole house. Built with Vite, React 19 and three.js;
 it ships as a single self-contained `dist/index.html`.
 
+## Play
+
+- **Download it:** grab `cheese-rider.html` from the
+  [latest release](https://github.com/sakuniijiii-byte/Mousy/releases/latest) and open it in
+  any modern browser — one file, no install, works offline.
+- **Play online:** the repository ships a GitHub Pages workflow. Turn Pages on once
+  (Settings → Pages → Build and deployment → Source: **GitHub Actions**); from then on every
+  push to `main` publishes the build to
+  <https://sakuniijiii-byte.github.io/Mousy/>.
+
 ## The story, in four connected chapters
 
 | # | Chapter | Where | What you do |

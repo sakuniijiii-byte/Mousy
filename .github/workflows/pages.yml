@@ -1,5 +1,13 @@
 name: Publish game to GitHub Pages
 
+# The game is a single self-contained dist/index.html, so publishing is just a build.
+#
+# Pages has to be switched on once for the repository:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+# After that this workflow deploys on every push to main (or on demand from the
+# Actions tab). Until it is on, the build still runs and the deploy step simply
+# reports that Pages is not enabled yet.
+
 on:
   push:
     branches: [main]
@@ -17,25 +25,47 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.pages.outputs.exists }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
+
+      - id: pages
+        name: Is GitHub Pages enabled?
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pages")
+          echo "exists=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "200" ]; then
+            echo "Pages site found — this build will be deployed."
+          else
+            echo "::notice title=Pages not enabled::Turn on Settings → Pages → Source: GitHub Actions to publish this build to a public URL."
+          fi
+
       - uses: actions/configure-pages@v5
-        with:
-          # create the Pages site on the first run, so publishing needs no manual setup
-          enablement: true
+        if: steps.pages.outputs.exists == '200'
+
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.exists == '200'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.site == '200'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
